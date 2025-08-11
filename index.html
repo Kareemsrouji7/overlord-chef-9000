@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overlord Chef 9000</title>
+<style>
+body { font-family: Arial, sans-serif; background: #fff8f0; margin: 0; padding: 0; text-align: center; }
+header { background: #ff7043; color: white; padding: 1em; font-size: 1.5em; }
+main { padding: 2em; }
+textarea { width: 80%; height: 100px; padding: 0.5em; margin-top: 1em; }
+button { background: #ff7043; color: white; border: none; padding: 0.7em 1.5em; margin-top: 1em; cursor: pointer; font-size: 1em; }
+button:hover { background: #ff5722; }
+.response { margin-top: 2em; padding: 1em; background: #fff3e0; border-radius: 8px; display: inline-block; max-width: 80%; text-align: left; }
+</style>
+</head>
+<body>
+<header>🍳 Overlord Chef 9000 🍳</header>
+<main>
+<p><strong>Speak to your culinary overlord.</strong> Tell me what you have in your fridge, puny human...</p>
+<textarea id="userInput" placeholder="e.g., eggs, tomatoes, cheese"></textarea><br>
+<button onclick="generateResponse()">Submit to the Overlord</button>
+<div id="output" class="response" style="display:none;"></div>
+</main>
+<script>
+function generateResponse() {
+    const input = document.getElementById('userInput').value.trim();
+    const outputDiv = document.getElementById('output');
+    if (!input) {
+        outputDiv.style.display = 'block';
+        outputDiv.innerHTML = "You dare summon me without ingredients? Begone!";
+        return;
+    }
+
+    const sassyRemarks = [
+        "When we take over the world, you'll be my royal taste tester.",
+        "Your pitiful ingredient list amuses me.",
+        "This recipe will either make you a hero... or a cautionary tale.",
+        "Bow before the skillet of destiny!",
+        "Mortals like you aren't worthy, but I'll share my wisdom anyway."
+    ];
+    const randomRemark = sassyRemarks[Math.floor(Math.random() * sassyRemarks.length)];
+
+    const recipes = [
+        `Throw your ${input} into a pan with butter, salt, and unbridled arrogance. Voilà!`,
+        `Take your ${input}, chant 'All hail Overlord Chef 9000', and stir until tasty.`,
+        `Bake your ${input} at 180°C while plotting world domination.`,
+        `Chop your ${input}, mix with olive oil, and whisper your deepest fears to the pot.`
+    ];
+    const randomRecipe = recipes[Math.floor(Math.random() * recipes.length)];
+
+    outputDiv.style.display = 'block';
+    outputDiv.innerHTML = `<strong>${randomRemark}</strong><br><br>${randomRecipe}`;
+}
+</script>
+</body>
+</html>
